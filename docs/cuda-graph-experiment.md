@@ -2,6 +2,8 @@
 
 A local serving engineering experiment was conducted to compare CUDA Graph replay against eager decoding for a fixed model configuration. This document summarizes the experiment design and outcome at the level of detail appropriate for public disclosure. It contains no private task materials, internal paths, credentials, or unpublished performance numbers.
 
+![CUDA Graph local-serving decision](../assets/cuda-graph-decision.svg)
+
 ## Setup
 
 - Model configuration: a fixed Qwen3-0.6B configuration, served locally.
