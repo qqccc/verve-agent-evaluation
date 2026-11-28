@@ -15,6 +15,12 @@ VERVE studies video ordering tasks in which an agent receives shuffled segments 
 - Comparing local adjacency review with end-to-end modification-utility review.
 - Testing reproducibility through input-order swaps and repeated runs.
 
+## Controlled Observation
+
+![Observed effect of adding ASR](assets/asr-ablation-result.svg)
+
+The figure reports an equal-weight comparison on 24 development tasks with the same frozen initial-ordering workflow. It is a development-set observation only and does not establish independent generalization or reliable self-improvement.
+
 ## Local Serving Engineering Experiment
 
 A CUDA Graph vs. eager decoding experiment was conducted on a fixed local workload.
