@@ -26,3 +26,6 @@ This is an experimental design document. It does not demonstrate that reliable s
 ![Three evidence questions](../assets/relation-types.svg)
 
 ![Two evaluation questions](../assets/evaluation-comparison.svg)
+
+
+![Evaluation workflow overview](../assets/evaluation-flow.svg)
