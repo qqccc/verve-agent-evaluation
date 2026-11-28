@@ -1,0 +1,12 @@
+.env
+*.key
+*.pem
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+data/
+outputs/
+checkpoints/
+wandb/
+*.log
