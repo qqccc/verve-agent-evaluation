@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Observed ASR ablation result in VERVE development tasks</title>
+  <desc id="desc">Bar chart showing official reward 0.048572 for visual only and 0.097206 for visual plus ASR on 24 development tasks, with 20 increases and 4 decreases.</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08172b"/><stop offset="1" stop-color="#12385a"/></linearGradient></defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <text x="72" y="82" fill="#f7fbff" font-family="Segoe UI,Arial,sans-serif" font-size="42" font-weight="700">Observed Effect of Adding ASR</text>
+  <text x="72" y="122" fill="#b7d3ef" font-family="Segoe UI,Arial,sans-serif" font-size="20">24 development tasks · same frozen initial-ordering workflow · official full-video reward</text>
+  <line x1="172" y1="498" x2="865" y2="498" stroke="#6997bf" stroke-width="2"/>
+  <line x1="172" y1="210" x2="172" y2="498" stroke="#6997bf" stroke-width="2"/>
+  <g font-family="Segoe UI,Arial,sans-serif" fill="#b7d3ef" font-size="15"><text x="140" y="502" text-anchor="end">0.00</text><text x="140" y="406" text-anchor="end">0.04</text><text x="140" y="310" text-anchor="end">0.08</text><text x="140" y="214" text-anchor="end">0.12</text></g>
+  <g stroke="#315b83" stroke-width="1"><line x1="172" y1="402" x2="865" y2="402"/><line x1="172" y1="306" x2="865" y2="306"/><line x1="172" y1="210" x2="865" y2="210"/></g>
+  <rect x="310" y="381" width="175" height="117" rx="14" fill="#3a79ad"/>
+  <rect x="610" y="265" width="175" height="233" rx="14" fill="#3eaf94"/>
+  <g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle"><text x="397" y="360" fill="#e7f4ff" font-size="30" font-weight="700">0.048572</text><text x="697" y="244" fill="#e9fffb" font-size="30" font-weight="700">0.097206</text><text x="397" y="536" fill="#c4def4" font-size="20">Visual only</text><text x="697" y="536" fill="#c5ebe4" font-size="20">Visual + ASR</text></g>
+  <rect x="903" y="217" width="222" height="202" rx="18" fill="#183e64" stroke="#69b2f2" stroke-width="2"/>
+  <g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle"><text x="1014" y="265" fill="#b7d3ef" font-size="17">Observed change</text><text x="1014" y="315" fill="#e7f4ff" font-size="34" font-weight="700">+0.048634</text><text x="1014" y="352" fill="#a9d5fb" font-size="19">20 tasks increased</text><text x="1014" y="381" fill="#a9d5fb" font-size="19">4 tasks decreased</text></g>
+  <rect x="72" y="578" width="1056" height="50" rx="14" fill="#102d49"/>
+  <text x="600" y="610" fill="#c4def4" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16">Development-set observation only · adds information and tokens · not independent validation, a generalization claim, or proof of RSI</text>
+  <text x="72" y="654" fill="#86afcf" font-family="Segoe UI,Arial,sans-serif" font-size="14">Values are equal-weight means over the stated 24-task comparison.</text>
+</svg>
