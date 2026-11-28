@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1280" height="720" fill="#0B2A24"/>
+  <text x="640" y="70" text-anchor="middle" font-size="40" font-weight="bold" fill="#FFFFFF">Two Evaluation Questions</text>
+
+  <rect x="190" y="110" width="900" height="64" rx="10" fill="#123A31" stroke="#4E9E86" stroke-width="2"/>
+  <text x="640" y="150" text-anchor="middle" font-size="21" fill="#CFE8DF">Frozen baseline · Frozen candidate · Same evidence · Same budget</text>
+
+  <rect x="60" y="220" width="560" height="240" rx="14" fill="#123A31" stroke="#4E9E86" stroke-width="2"/>
+  <text x="340" y="268" text-anchor="middle" font-size="26" font-weight="bold" fill="#A8D8C8">A. Edge-level review</text>
+  <text x="340" y="320" text-anchor="middle" font-size="19" fill="#DFF2EA">Are added or removed transitions</text>
+  <text x="340" y="350" text-anchor="middle" font-size="19" fill="#DFF2EA">locally plausible?</text>
+  <text x="340" y="420" text-anchor="middle" font-size="16" fill="#7FB8A5">local criterion</text>
+
+  <rect x="660" y="220" width="560" height="240" rx="14" fill="#123A31" stroke="#4E9E86" stroke-width="2"/>
+  <text x="940" y="268" text-anchor="middle" font-size="26" font-weight="bold" fill="#A8D8C8">B. End-to-end utility review</text>
+  <text x="940" y="320" text-anchor="middle" font-size="19" fill="#DFF2EA">Will the candidate improve the final</text>
+  <text x="940" y="350" text-anchor="middle" font-size="19" fill="#DFF2EA">ordering outcome relative to the baseline?</text>
+  <text x="940" y="420" text-anchor="middle" font-size="16" fill="#7FB8A5">end-to-end criterion</text>
+
+  <path d="M 340 460 L 340 520 L 560 520" stroke="#4E9E86" stroke-width="3" fill="none"/>
+  <path d="M 940 460 L 940 520 L 720 520" stroke="#4E9E86" stroke-width="3" fill="none"/>
+  <path d="M 560 520 L 560 520" stroke="#4E9E86" stroke-width="3"/>
+  <line x1="560" y1="520" x2="720" y2="520" stroke="#4E9E86" stroke-width="3"/>
+
+  <rect x="340" y="540" width="240" height="60" rx="10" fill="#1C4A3E" stroke="#6FBFA6" stroke-width="2"/>
+  <text x="460" y="578" text-anchor="middle" font-size="20" fill="#FFFFFF">Adopt candidate</text>
+  <rect x="700" y="540" width="240" height="60" rx="10" fill="#1C4A3E" stroke="#6FBFA6" stroke-width="2"/>
+  <text x="820" y="578" text-anchor="middle" font-size="20" fill="#FFFFFF">Keep baseline</text>
+
+  <text x="640" y="670" text-anchor="middle" font-size="16" fill="#5E8F7F">Experiment design only · no evaluation results shown</text>
+</svg>
