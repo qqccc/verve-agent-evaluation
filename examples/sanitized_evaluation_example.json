@@ -1,0 +1,42 @@
+{
+  "_note": "Synthetic illustrative example only. This file is NOT actual experimental data. All segment IDs, orderings, scores, and reviews are fictional and manually constructed for schema demonstration.",
+  "sample_id": "example-001",
+  "segment_ids": [
+    "seg-A",
+    "seg-B",
+    "seg-C",
+    "seg-D",
+    "seg-E",
+    "seg-F"
+  ],
+  "initial_order": [
+    "seg-A",
+    "seg-C",
+    "seg-B",
+    "seg-D",
+    "seg-F",
+    "seg-E"
+  ],
+  "candidate_edit": {
+    "type": "adjacent_swap",
+    "position": 2,
+    "description": "Swap the segments currently at positions 2 and 3 (seg-C, seg-B).",
+    "resulting_order": [
+      "seg-A",
+      "seg-B",
+      "seg-C",
+      "seg-D",
+      "seg-F",
+      "seg-E"
+    ]
+  },
+  "local_review": {
+    "verdict": "plausible",
+    "rationale": "The swapped pair appears locally coherent under a visual-evidence heuristic.",
+    "reviewer": "local-review-heuristic-v0 (fictional placeholder name)"
+  },
+  "end_to_end_score_before": 0.62,
+  "end_to_end_score_after": 0.58,
+  "decision": "reject",
+  "decision_rationale": "The modification looked locally plausible but decreased the end-to-end task score in this fictional example, illustrating the gap the project studies."
+}
