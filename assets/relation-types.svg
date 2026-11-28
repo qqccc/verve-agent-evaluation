@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1280" height="720" fill="#0B1F3A"/>
+  <text x="640" y="80" text-anchor="middle" font-size="40" font-weight="bold" fill="#FFFFFF">Three Evidence Questions</text>
+
+  <rect x="60" y="150" width="360" height="210" rx="14" fill="#12294B" stroke="#3E6FB0" stroke-width="2"/>
+  <text x="240" y="205" text-anchor="middle" font-size="28" font-weight="bold" fill="#9DC1E8">1. Content</text>
+  <text x="240" y="255" text-anchor="middle" font-size="19" fill="#D8E6F5">Is the claim supported by</text>
+  <text x="240" y="285" text-anchor="middle" font-size="19" fill="#D8E6F5">frames or audio?</text>
+
+  <rect x="460" y="150" width="360" height="210" rx="14" fill="#12294B" stroke="#3E6FB0" stroke-width="2"/>
+  <text x="640" y="205" text-anchor="middle" font-size="28" font-weight="bold" fill="#9DC1E8">2. Order</text>
+  <text x="640" y="255" text-anchor="middle" font-size="19" fill="#D8E6F5">Does segment A occur</text>
+  <text x="640" y="285" text-anchor="middle" font-size="19" fill="#D8E6F5">before segment B?</text>
+
+  <rect x="860" y="150" width="360" height="210" rx="14" fill="#12294B" stroke="#3E6FB0" stroke-width="2"/>
+  <text x="1040" y="205" text-anchor="middle" font-size="28" font-weight="bold" fill="#9DC1E8">3. Adjacency</text>
+  <text x="1040" y="255" text-anchor="middle" font-size="19" fill="#D8E6F5">Does segment B immediately</text>
+  <text x="1040" y="285" text-anchor="middle" font-size="19" fill="#D8E6F5">follow segment A?</text>
+
+  <line x1="420" y1="255" x2="460" y2="255" stroke="#3E6FB0" stroke-width="3"/>
+  <line x1="820" y1="255" x2="860" y2="255" stroke="#3E6FB0" stroke-width="3"/>
+
+  <rect x="140" y="420" width="1000" height="70" rx="10" fill="#16294F" stroke="#B0803E" stroke-width="2"/>
+  <text x="640" y="463" text-anchor="middle" font-size="22" fill="#F2C98A">Content evidence does not establish temporal order.</text>
+
+  <rect x="140" y="520" width="1000" height="70" rx="10" fill="#16294F" stroke="#B0803E" stroke-width="2"/>
+  <text x="640" y="563" text-anchor="middle" font-size="22" fill="#F2C98A">Temporal order does not establish original adjacency.</text>
+
+  <text x="640" y="670" text-anchor="middle" font-size="16" fill="#6E8BB5">Schematic only · ongoing research</text>
+</svg>
