@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">VERVE evaluation workflow</title>
+  <desc id="desc">Flow diagram of the VERVE evaluation workflow: initial ordering, candidate modification, local review, end-to-end utility review, decision, and reproducibility checks.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08172b"/><stop offset="1" stop-color="#12385a"/></linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 Z" fill="#79b8f3"/></marker>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <text x="72" y="82" fill="#f7fbff" font-family="Segoe UI,Arial,sans-serif" font-size="42" font-weight="700">VERVE Evaluation Workflow</text>
+  <text x="72" y="122" fill="#b7d3ef" font-family="Segoe UI,Arial,sans-serif" font-size="20">Design overview · predictions are frozen before any review runs</text>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <rect x="72" y="170" width="240" height="120" rx="16" fill="#183e64" stroke="#69b2f2" stroke-width="2"/>
+    <text x="192" y="216" text-anchor="middle" fill="#b7d3ef" font-size="19" font-weight="600">1. Initial ordering</text>
+    <text x="192" y="246" text-anchor="middle" fill="#d8e6f5" font-size="15">frozen baseline from</text>
+    <text x="192" y="268" text-anchor="middle" fill="#d8e6f5" font-size="15">visual evidence + ASR</text>
+
+    <rect x="360" y="170" width="240" height="120" rx="16" fill="#183e64" stroke="#69b2f2" stroke-width="2"/>
+    <text x="480" y="216" text-anchor="middle" fill="#b7d3ef" font-size="19" font-weight="600">2. Candidate edit</text>
+    <text x="480" y="246" text-anchor="middle" fill="#d8e6f5" font-size="15">proposed ranking</text>
+    <text x="480" y="268" text-anchor="middle" fill="#d8e6f5" font-size="15">modification, frozen</text>
+
+    <rect x="648" y="170" width="240" height="120" rx="16" fill="#183e64" stroke="#69b2f2" stroke-width="2"/>
+    <text x="768" y="216" text-anchor="middle" fill="#b7d3ef" font-size="19" font-weight="600">3. Two reviews</text>
+    <text x="768" y="246" text-anchor="middle" fill="#d8e6f5" font-size="15">edge-level plausibility vs</text>
+    <text x="768" y="268" text-anchor="middle" fill="#d8e6f5" font-size="15">end-to-end utility</text>
+
+    <rect x="936" y="170" width="192" height="120" rx="16" fill="#183e64" stroke="#69b2f2" stroke-width="2"/>
+    <text x="1032" y="216" text-anchor="middle" fill="#b7d3ef" font-size="19" font-weight="600">4. Outcome</text>
+    <text x="1032" y="246" text-anchor="middle" fill="#d8e6f5" font-size="15">adopt candidate</text>
+    <text x="1032" y="268" text-anchor="middle" fill="#d8e6f5" font-size="15">or keep baseline</text>
+
+    <line x1="312" y1="230" x2="356" y2="230" stroke="#79b8f3" stroke-width="3" marker-end="url(#arrow)"/>
+    <line x1="600" y1="230" x2="644" y2="230" stroke="#79b8f3" stroke-width="3" marker-end="url(#arrow)"/>
+    <line x1="888" y1="230" x2="932" y2="230" stroke="#79b8f3" stroke-width="3" marker-end="url(#arrow)"/>
+  </g>
+  <rect x="72" y="340" width="1056" height="150" rx="18" fill="#16294f" stroke="#3e6fb0" stroke-width="2"/>
+  <text x="600" y="388" text-anchor="middle" fill="#9dc1e8" font-size="22" font-weight="600">Reproducibility checks</text>
+  <text x="600" y="424" text-anchor="middle" fill="#d8e6f5" font-size="18">input-order swaps · repeated runs · same evidence and budget across both reviews</text>
+  <text x="600" y="456" text-anchor="middle" fill="#b7d3ef" font-size="16">reruns continue from frozen predictions; no prediction is modified during review</text>
+  <rect x="72" y="528" width="1056" height="60" rx="14" fill="#102d49" stroke="#b0803e" stroke-width="2"/>
+  <text x="600" y="565" text-anchor="middle" fill="#f2c98a" font-size="18">Experiment design only · no evaluation results shown in this repository</text>
+  <text x="72" y="640" fill="#86afcf" font-family="Segoe UI,Arial,sans-serif" font-size="14">Schematic overview · ongoing research · not a proof of reliable self-improvement</text>
+</svg>
