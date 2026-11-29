@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">All 28 task policy validation</title>
+  <desc id="desc">A bar chart compares retaining the baseline, accepting all audio proposals, a task-leave-out acceptor, and a conservative sensitivity acceptor on the same 28 previously exposed development tasks.</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08172b"/><stop offset="1" stop-color="#12385a"/></linearGradient></defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <text x="70" y="80" fill="#f7fbff" font-family="Segoe UI,Arial,sans-serif" font-size="40" font-weight="700">Policy Validation on 28 Previously Exposed Tasks</text>
+  <text x="72" y="112" fill="#b7d3ef" font-family="Segoe UI,Arial,sans-serif" font-size="17">Same task set and frozen proposals · mean ordering score · higher is better within this historical development set</text>
+  <g stroke="#315b83" stroke-width="1"><line x1="130" y1="480" x2="760" y2="480"/><line x1="130" y1="393" x2="760" y2="393"/><line x1="130" y1="306" x2="760" y2="306"/><line x1="130" y1="219" x2="760" y2="219"/><line x1="130" y1="132" x2="760" y2="132"/></g>
+  <g fill="#b7d3ef" font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="end"><text x="115" y="484">0.00</text><text x="115" y="397">0.03</text><text x="115" y="310">0.06</text><text x="115" y="223">0.09</text><text x="115" y="136">0.12</text></g>
+  <line x1="130" y1="132" x2="130" y2="480" stroke="#6997bf" stroke-width="2"/>
+  <g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">
+    <rect x="185" y="190" width="98" height="290" rx="12" fill="#4684b7"/>
+    <text x="234" y="174" fill="#e7f4ff" font-size="21" font-weight="700">0.100011</text><text x="234" y="520" fill="#c4def4" font-size="16">Retain</text><text x="234" y="542" fill="#c4def4" font-size="16">baseline</text>
+    <rect x="340" y="148" width="98" height="332" rx="12" fill="#48aa90"/>
+    <text x="389" y="132" fill="#e9fffb" font-size="21" font-weight="700">0.114418</text><text x="389" y="520" fill="#c5ebe4" font-size="16">Accept all</text><text x="389" y="542" fill="#c5ebe4" font-size="16">audio proposals</text>
+    <rect x="495" y="151" width="98" height="329" rx="12" fill="#77a8d3"/>
+    <text x="544" y="135" fill="#e7f4ff" font-size="21" font-weight="700">0.113693</text><text x="544" y="520" fill="#c4def4" font-size="16">Task-leave-out</text><text x="544" y="542" fill="#c4def4" font-size="16">acceptor</text>
+    <rect x="650" y="199" width="98" height="281" rx="12" fill="#c06f83"/>
+    <text x="699" y="183" fill="#ffe9ee" font-size="21" font-weight="700">0.096828</text><text x="699" y="520" fill="#f3bdc8" font-size="16">Sensitivity</text><text x="699" y="542" fill="#f3bdc8" font-size="16">acceptor</text>
+  </g>
+  <rect x="818" y="159" width="310" height="357" rx="20" fill="#102d49" stroke="#5fa4df" stroke-width="2"/>
+  <g font-family="Segoe UI,Arial,sans-serif"><text x="850" y="204" fill="#e7f4ff" font-size="21" font-weight="700">Decision-relevant outcomes</text><text x="850" y="250" fill="#a9d5fb" font-size="17">Accept all · 28 accepted</text><text x="850" y="278" fill="#c4def4" font-size="16">11 improved · 13 worsened · 4 unchanged</text><text x="850" y="331" fill="#a9d5fb" font-size="17">Task-leave-out · 5 accepted</text><text x="850" y="359" fill="#c4def4" font-size="16">1 improved · 4 worsened · 23 unchanged</text><text x="850" y="412" fill="#f3bdc8" font-size="17">Sensitivity check · 4 accepted</text><text x="850" y="440" fill="#f3bdc8" font-size="16">0 improved · 4 worsened · 24 unchanged</text><line x1="850" y1="466" x2="1098" y2="466" stroke="#315b83"/><text x="850" y="494" fill="#c4def4" font-size="15">Current acceptor is not reliable enough</text></g>
+  <text x="70" y="594" fill="#b7d3ef" font-family="Segoe UI,Arial,sans-serif" font-size="16">The all-accept mean is higher, but it is not a selective self-correction policy. Group sensitivity reverses the gain, so deployment was paused.</text>
+  <text x="70" y="638" fill="#86afcf" font-family="Segoe UI,Arial,sans-serif" font-size="14">All tasks had historical development exposure; task cross-validation checks internal robustness, not independent future generalization.</text>
+</svg>
