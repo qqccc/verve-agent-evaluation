@@ -10,6 +10,20 @@ VERVE studies video ordering tasks in which an agent receives shuffled segments 
 
 The workflow separates three evidence questions — what a claim's content shows, when a segment occurs, and whether two segments are adjacent — and keeps each one answerable on its own. This separation is what later makes the two review types comparable.
 
+## Current Evaluation Evidence
+
+The figure below compares four decision policies on the same 28 historically development-exposed tasks with frozen proposals. It is an internal robustness check, not an independent future-generalization result.
+
+![Policy validation on 28 tasks](assets/policy-validation-28-tasks.svg)
+
+The indiscriminate “accept all” policy has the highest mean in this cohort, but it is not a selective self-correction policy. The cross-task acceptor changes outcome under a grouping and threshold sensitivity check; therefore, deployment and same-batch threshold tuning are currently paused.
+
+## Strategy Audit: What Failed and Why
+
+![Strategy audit map](assets/strategy-audit-map.svg)
+
+These branches use different cohorts and baselines, so they are deliberately not presented as one continuous optimization curve. The purpose is to document both observed gains and negative findings: information enrichment improved the historical development comparison, while candidate-review policies either accepted harmful changes or became overly conservative. No figure claims independent generalization, proven reliable self-improvement, or production readiness.
+
 ## Current Work
 
 - Constructing strong initial orderings from visual evidence, segment-level ASR, and task descriptions.
@@ -27,13 +41,13 @@ The evaluation runs as a frozen four-stage flow: a baseline ordering and a candi
 
 Adding segment-level ASR to the frozen visual-only workflow was evaluated on 24 development tasks with equal-weight mean reward. The observed mean rose from 0.048572 to 0.097206 (+0.048634), with 20 tasks improving and 4 decreasing. The figure reports a development-set observation only and does not establish independent generalization or reliable self-improvement.
 
-## Local Serving Engineering Experiment
+## Local Serving and Cost Boundary
 
-A CUDA Graph vs. eager decoding experiment was conducted on a fixed local workload.
+A lightweight Qwen3-0.6B model was deployed locally for controlled inference-serving experiments. This removes per-request cloud API charges for the evaluated local workflow and provides a test bed for GPU-efficiency work.
 
 ![CUDA Graph local-serving decision](assets/cuda-graph-decision.svg)
 
-On a fixed Qwen3-0.6B local workload, CUDA Graph replay reached a 4.074× geometric-mean throughput ratio across four workload cells with all 384 measurement requests completing, at +57 MiB whole-card session memory. Because some TTFT P95 conditions exceeded their predefined thresholds, the fallback criterion was not fully met and the default execution mode therefore remained eager.
+A CUDA Graph versus eager comparison showed higher decode throughput under fixed workloads, but TTFT stability did not meet all pre-defined acceptance criteria. The default therefore remains eager. This is an engineering evaluation rather than a claim of production readiness or measured end-to-end cost savings.
 
 ## Status and Boundaries
 
