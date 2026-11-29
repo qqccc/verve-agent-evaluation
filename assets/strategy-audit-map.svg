@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">VERVE strategy audit map</title>
+  <desc id="desc">A strategy audit map groups four major experiments by their own cohorts and reports observed results and failure modes without connecting incomparable studies as one optimization curve.</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08172b"/><stop offset="1" stop-color="#12385a"/></linearGradient></defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <text x="70" y="78" fill="#f7fbff" font-family="Segoe UI,Arial,sans-serif" font-size="40" font-weight="700">Strategy Audit Map</text>
+  <text x="72" y="118" fill="#b7d3ef" font-family="Segoe UI,Arial,sans-serif" font-size="19">Major strategy branches use different cohorts and baselines. They are audited separately, not drawn as one optimization curve.</text>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <rect x="70" y="162" width="1060" height="100" rx="16" fill="#173e64" stroke="#5fa4df" stroke-width="2"/>
+    <text x="102" y="195" fill="#e7f4ff" font-size="21" font-weight="700">1 · Information enrichment with ASR</text><text x="102" y="223" fill="#c4def4" font-size="17">24 tasks: 0.048572 → 0.097206; 20 increased, 4 decreased.</text><text x="102" y="246" fill="#a9d5fb" font-size="14">Boundary: adds information and tokens; development-set observation only.</text>
+    <rect x="70" y="281" width="1060" height="100" rx="16" fill="#4a303c" stroke="#df8ca3" stroke-width="2"/>
+    <text x="102" y="314" fill="#ffe9ee" font-size="21" font-weight="700">2 · Relative review of frozen candidate modifications</text><text x="102" y="342" fill="#f3bdc8" font-size="17">8 tasks: baseline 0.079248; review 0.049512; all-candidate 0.050033.</text><text x="102" y="365" fill="#f0a9ba" font-size="14">Failure: the review accepted 7 harmful versus 4 beneficial candidates.</text>
+    <rect x="70" y="400" width="1060" height="100" rx="16" fill="#4a303c" stroke="#df8ca3" stroke-width="2"/>
+    <text x="102" y="433" fill="#ffe9ee" font-size="21" font-weight="700">3 · Pointwise edge review</text><text x="102" y="461" fill="#f3bdc8" font-size="17">16 frozen candidates: 0 / 16 adopted; reward remained 0.079248.</text><text x="102" y="484" fill="#f0a9ba" font-size="14">Failure: stable review became over-conservative and missed beneficial candidates.</text>
+    <rect x="70" y="519" width="1060" height="100" rx="16" fill="#493d2f" stroke="#d7a45d" stroke-width="2"/>
+    <text x="102" y="552" fill="#fff1d9" font-size="21" font-weight="700">4 · Cross-task proposal acceptor</text><text x="102" y="580" fill="#f1d4aa" font-size="17">28 tasks: leave-out 0.113693; sensitivity 0.096828; retain baseline 0.100011.</text><text x="102" y="603" fill="#e7bd7d" font-size="14">Decision: outcome changed with grouping and threshold; deployment paused.</text>
+  </g>
+  <text x="70" y="653" fill="#86afcf" font-family="Segoe UI,Arial,sans-serif" font-size="14">Result values remain tied to their stated cohorts and evaluation protocols. No row claims independent generalization or proven reliable self-improvement.</text>
+</svg>
