@@ -15,6 +15,8 @@ VERVE studies video ordering tasks in which an agent receives shuffled segments 
 - Comparing local adjacency review with end-to-end modification-utility review.
 - Testing reproducibility through input-order swaps and repeated runs.
 
+![Evaluation workflow overview](assets/evaluation-flow.svg)
+
 ## Controlled Observation
 
 ![Observed effect of adding ASR](assets/asr-ablation-result.svg)
@@ -24,6 +26,8 @@ The figure reports an equal-weight comparison on 24 development tasks with the s
 ## Local Serving Engineering Experiment
 
 A CUDA Graph vs. eager decoding experiment was conducted on a fixed local workload.
+
+![CUDA Graph local-serving decision](assets/cuda-graph-decision.svg)
 
 - Compared CUDA Graph replay and eager decoding for a fixed Qwen3-0.6B configuration.
 - Used predefined throughput, latency, memory, and failure thresholds.
