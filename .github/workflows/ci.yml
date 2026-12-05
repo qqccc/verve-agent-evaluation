@@ -1,0 +1,116 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      # requirements.txt 是空的（纯标准库）—— 这步应当是 no-op，装不装都能跑
+      - name: Install (no third-party deps)
+        run: pip install -r requirements.txt
+
+      - name: Unit tests
+        run: python -m unittest discover tests -v
+
+      # 冒烟：四个子命令全部用仓库里已入库的真实脱敏数据跑通
+      - name: Smoke build
+        run: |
+          python evaluator.py build \
+            --tasks data/tasks.jsonl \
+            --out reports/tasks_audited.jsonl
+
+      - name: Smoke judge (with --swap so stability input is self-produced)
+        run: |
+          python evaluator.py judge \
+            --pairs data/pairs.jsonl \
+            --tasks data/tasks.jsonl \
+            --rubric adjacency \
+            --out reports/judgements.jsonl \
+            --swap
+
+      - name: Smoke stability (pipeline loop)
+        run: |
+          python evaluator.py stability \
+            --judgements reports/judgements.jsonl \
+            --swapped reports/judgements_swapped.jsonl \
+            --out reports/stability.json
+
+      - name: Smoke compare (pipeline)
+        run: |
+          python evaluator.py compare \
+            --base reports/base.json \
+            --cand reports/cand.json \
+            --out reports/compare.json
+
+      # 一键复现两个真实审计数字（数据是仓库内的脱敏副本，不需要源实验目录）
+      - name: Reproduce 3/16 swap-consistency
+        run: |
+          python evaluator.py stability \
+            --source data/audits/boundary_label_swap_summary.json \
+            --out reports/stability_boundary_label_swap.json
+          python - <<'PY'
+          import json, sys
+          r = json.load(open("reports/stability_boundary_label_swap.json", encoding="utf-8"))
+          assert r["pairs_compared"] == 16, r
+          assert r["same_actual_order"] == 3, r
+          assert r["same_label"] == 13, r
+          assert r["consistency_rate_actual"] == 0.1875, r
+          assert r["reproduces_declared"] is True, r
+          print("OK 3/16 (18.75%) same actual order; 13/16 same label")
+          PY
+
+      - name: Reproduce negative compare result
+        run: |
+          python evaluator.py compare \
+            --source-report data/audits/multimodal_draft_candidate_session_report.json \
+            --group all --base-key draft --cand-key proposal \
+            --out reports/compare_draft_vs_proposal.json
+          python - <<'PY'
+          import json
+          r = json.load(open("reports/compare_draft_vs_proposal.json", encoding="utf-8"))
+          assert round(r["baseline"], 6) == 0.079248, r
+          assert round(r["candidate"], 6) == 0.050033, r
+          assert r["n"] == 8, r
+          assert "负结果" in r["verdict"], r
+          print("OK draft 0.079248 vs proposal 0.050033 over 8 dev tasks -> negative")
+          PY
+
+      - name: Fail if any subcommand silently produces an empty report
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          rows = [json.loads(l) for l in pathlib.Path("reports/judgements.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+          assert len(rows) == 1000, len(rows)
+          sw = [json.loads(l) for l in pathlib.Path("reports/judgements_swapped.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+          assert len(sw) == 1000, len(sw)
+          st = json.load(open("reports/stability.json", encoding="utf-8"))
+          assert st["pairs_compared"] == 1000, st
+          print("OK pipeline reports non-empty:", len(rows), "pairs")
+          PY
+
+      - name: Sanitization guard (no absolute paths / key shapes in shipped data)
+        run: |
+          python - <<'PY'
+          import pathlib, re
+          pat = re.compile(r"[A-Za-z]:\\+Users|/Users/|/home/|sk-[A-Za-z0-9]{8,}|api[_-]?key\s*[:=]", re.I)
+          bad = []
+          for p in list(pathlib.Path("data").rglob("*")) + list(pathlib.Path("reports").rglob("*")):
+              if p.is_file() and p.suffix in (".json", ".jsonl", ".txt"):
+                  if pat.search(p.read_text(encoding="utf-8", errors="replace")):
+                      bad.append(str(p))
+          assert not bad, bad
+          print("OK no absolute paths / credentials in data/ and reports/")
+          PY

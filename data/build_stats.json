@@ -1,0 +1,87 @@
+{
+  "tasks_total": 26,
+  "tasks_with_reference_answer": 24,
+  "tasks_without_answer": [
+    "kit-task22",
+    "kit-task24"
+  ],
+  "tasks_from_full_order_preferences": 24,
+  "tasks_from_rft_kit": 2,
+  "pairs_from_full_order_preferences": 200,
+  "pairs_from_rft_kit": 800,
+  "pairs_kit_dedup_dropped": 0,
+  "pairs_skipped": {
+    "missing_order": 0,
+    "missing_target": 0
+  },
+  "label_dist": {
+    "a": 887,
+    "b": 100,
+    "tie": 13
+  },
+  "cross_check_vs_summary": {
+    "summary_json_declared": {
+      "tasks": 24,
+      "unique_orders": 107,
+      "unique_pairs": 200,
+      "strict_preference_pairs": 187,
+      "ties": 13,
+      "same_h0_different_reward_pairs": 41,
+      "invalid_modes_excluded": 1
+    },
+    "recomputed_from_files": {
+      "tasks": 24,
+      "unique_orders": 107,
+      "unique_pairs": 200,
+      "strict_preference_pairs": 187,
+      "ties": 13,
+      "same_h0_different_reward_pairs": 41
+    },
+    "all_match": true,
+    "sha256_match_summary_files": {
+      "public\\orders.json": true,
+      "public\\pairs.json": true,
+      "private\\pair_targets.json": true,
+      "private\\order_targets.json": true
+    }
+  },
+  "order_connectives_in_24task_stories": {
+    "min": 0,
+    "max": 2,
+    "mean": 0.62,
+    "per_task": {
+      "task1": 2,
+      "task3": 0,
+      "task4": 1,
+      "task5": 0,
+      "task6": 0,
+      "task7": 0,
+      "task9": 0,
+      "task10": 1,
+      "task11": 0,
+      "task12": 1,
+      "task13": 0,
+      "task15": 1,
+      "task16": 0,
+      "task17": 0,
+      "task18": 0,
+      "task19": 0,
+      "task21": 1,
+      "task22": 1,
+      "task23": 0,
+      "task24": 2,
+      "task25": 1,
+      "task26": 2,
+      "task27": 1,
+      "task28": 1
+    }
+  },
+  "source_pins": {
+    "public/orders.json": "1348dd06a18299a825a033928869edbbcd08d75970f34e48610c3ffa94bb6a14",
+    "public/pairs.json": "f7c5d4b27b8cd200d486215965718e4077012ca937e9c884c2626460f3eac103",
+    "private/pair_targets.json": "29dbdc98e2c216c1af30fe702974ede27bcb18c43b1ef6911d66597160dce6b3",
+    "private/order_targets.json": "a7111800f386966e765105dd4e9e4bed66aa3467587ee583b90494a8b4211e51",
+    "rft_kit/rft_pairs_v2.jsonl": "d2ba6dd43c5c381ae562e6ad75409ac6a267e37bb1ebd17dc2720a8db6354c28"
+  },
+  "note": "源文件 sha256 与 full_order_preferences_20261123/summary.json 的 files 清单逐条核对（见 cross_check_vs_summary.matched）；reward 原值不进 data/，只留 gap 与 order_id 指针。summary 的 invalid_modes_excluded=1 发生在源文件生成侧；本仓库转换对 200 条零剔除（pairs_skipped 全 0），187/13/200 与 summary 一致即因此"
+}

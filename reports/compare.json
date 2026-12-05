@@ -1,0 +1,31 @@
+{
+  "baseline": 0.024648857414,
+  "candidate": 0.01701122369,
+  "baseline_field": "score",
+  "candidate_field": "score",
+  "delta": -0.007638,
+  "verdict": "无净收益（负结果，如实记录）",
+  "n": 24,
+  "wins_ties_losses": [
+    null,
+    null,
+    null
+  ],
+  "note": "n 为「题数」而非样本条数：这些均值是开发题等权均分，别和 24 题口径混用（见 README 的口径说明）。",
+  "sources": [
+    {
+      "path": "base.json",
+      "name": "base.json",
+      "sha256": "51cf4be0e6d878b0bacf90823b830335a8d86505b3ccd0df71419c282d666f4a"
+    },
+    {
+      "path": "cand.json",
+      "name": "cand.json",
+      "sha256": "a3c10298ea6293af370d47bf23961c80c7ff579af8827dd212540fadd7884478"
+    }
+  ],
+  "batches": {
+    "base": 24,
+    "cand": 24
+  }
+}

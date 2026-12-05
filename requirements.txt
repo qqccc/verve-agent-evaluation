@@ -1,0 +1,12 @@
+# 无第三方依赖。
+#
+# evaluator.py / make_data.py / make_reports.py / tests/ 全部只用 Python 标准库
+# （argparse, difflib, json, logging, re, dataclasses, pathlib, typing,
+#   contextlib, hashlib, statistics, unittest）。
+#
+# 所以这个文件是空的，`pip install -r requirements.txt` 是条能跑但什么都不做的命令 ——
+# 刻意保留它，是为了让「clone 下来 pip install 然后直接跑」这条肌肉记忆不报错。
+#
+# 本地实测解释器：Python 3.12.4（Anaconda）。CI 实测矩阵：3.11 / 3.12（见 .github/workflows/ci.yml）。
+# 3.9 未实测：代码用到 X | None 语法，文件头有 `from __future__ import annotations` 兜底、
+# 且运行期未求值这些注解，但这只是静态判断，没有跑过 3.9 的证据，不敢写「应可用」。

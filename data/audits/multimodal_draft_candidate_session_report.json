@@ -1,0 +1,79 @@
+{
+  "status": "completed, no additional API replay triggered",
+  "responses": 32,
+  "ASR_new_calls": 0,
+  "groups": {
+    "all": {
+      "n": 8,
+      "means": {
+        "draft": 0.07924807638005182,
+        "proposal": 0.05003312452056871,
+        "reviewed_raw": 0.049512448881310483,
+        "reviewed_operational": 0.049512448881310483
+      },
+      "gain": -0.02973562749874134,
+      "review_over_proposal": -0.0005206756392582279,
+      "wins": 4,
+      "ties": 0,
+      "losses": 4
+    },
+    "additional_development": {
+      "n": 4,
+      "means": {
+        "draft": 0.13470462672248387,
+        "proposal": 0.07439449241234955,
+        "reviewed_raw": 0.07445826792255363,
+        "reviewed_operational": 0.07445826792255363
+      },
+      "gain": -0.06024635879993025,
+      "review_over_proposal": 6.377551020407546e-05,
+      "wins": 1,
+      "ties": 0,
+      "losses": 3
+    },
+    "diagnostic": {
+      "n": 4,
+      "means": {
+        "draft": 0.02379152603761979,
+        "proposal": 0.02567175662878788,
+        "reviewed_raw": 0.024566629840067338,
+        "reviewed_operational": 0.024566629840067338
+      },
+      "gain": 0.0007751038024475486,
+      "review_over_proposal": -0.0011051267887205417,
+      "wins": 3,
+      "ties": 0,
+      "losses": 1
+    }
+  },
+  "candidate_quality": {
+    "improving": 5,
+    "harming": 9,
+    "tied": 2,
+    "failed": 0
+  },
+  "review_behavior": {
+    "accept": 13,
+    "reject": 3,
+    "invalid": 0,
+    "accepted_improving": 4,
+    "accepted_harming": 7,
+    "accepted_tied": 2,
+    "rejected_improving": 1
+  },
+  "repeat_rule": "if full8 task raw mean gain>0 and no infra failure, replay ordinary critic16 times once using exact same frozen candidate/input; report both, no best-run selection; not end-to-end confirmation",
+  "repeat_executed": false,
+  "repeat_skip_reason": "Prespecified overall first-review gain is negative",
+  "effect_prototype_API_calls": 0,
+  "scope": "fixed strong first multimodal drafts, not best-history selection; no method gain or RSI success",
+  "_sanitized_from": {
+    "name": "session_report.json",
+    "run": "multimodal_draft_candidate_20261123",
+    "sha256_of_source": "b9ddcb0091da6211ce36d2e6d85f1555fc9a9966573252753280c578aade1a38",
+    "removed_fields": [
+      "estimated_offpeak_usd",
+      "invoice_verified"
+    ],
+    "note": "绝对路径与费用/计费字段已剔除；判定与规模数字原样保留，未做任何修改"
+  }
+}

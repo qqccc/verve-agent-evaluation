@@ -1,0 +1,226 @@
+{
+  "status": "completed",
+  "units": 16,
+  "same_actual_order": 3,
+  "same_label": 13,
+  "old_choices": {
+    "P": 15,
+    "Q": 1
+  },
+  "swapped_choices": {
+    "P": 14,
+    "Q": 2
+  },
+  "means": {
+    "old_reward": 0.05906782868669029,
+    "swapped_reward": 0.07240022306149538,
+    "draft_reward": 0.07924807638005182
+  },
+  "rows": [
+    {
+      "unit": "task3_proposal_r0",
+      "task": 3,
+      "group": "additional_development",
+      "old_choice": "P",
+      "swapped_choice": "P",
+      "same_actual_order": false,
+      "same_label": true,
+      "old_reward": 0.24177777777777776,
+      "swapped_reward": 0.1991111111111111,
+      "draft_reward": 0.24177777777777776
+    },
+    {
+      "unit": "task3_proposal_r1",
+      "task": 3,
+      "group": "additional_development",
+      "old_choice": "P",
+      "swapped_choice": "P",
+      "same_actual_order": false,
+      "same_label": true,
+      "old_reward": 0.26666666666666666,
+      "swapped_reward": 0.532,
+      "draft_reward": 0.532
+    },
+    {
+      "unit": "task4_proposal_r0",
+      "task": 4,
+      "group": "diagnostic",
+      "old_choice": "P",
+      "swapped_choice": "P",
+      "same_actual_order": false,
+      "same_label": true,
+      "old_reward": 0.014062499999999999,
+      "swapped_reward": 0.01328125,
+      "draft_reward": 0.01328125
+    },
+    {
+      "unit": "task4_proposal_r1",
+      "task": 4,
+      "group": "diagnostic",
+      "old_choice": "P",
+      "swapped_choice": "P",
+      "same_actual_order": false,
+      "same_label": true,
+      "old_reward": 0.018750000000000003,
+      "swapped_reward": 0.01328125,
+      "draft_reward": 0.018750000000000003
+    },
+    {
+      "unit": "task9_proposal_r0",
+      "task": 9,
+      "group": "diagnostic",
+      "old_choice": "P",
+      "swapped_choice": "P",
+      "same_actual_order": false,
+      "same_label": true,
+      "old_reward": 0.0,
+      "swapped_reward": 0.0,
+      "draft_reward": 0.0
+    },
+    {
+      "unit": "task9_proposal_r1",
+      "task": 9,
+      "group": "diagnostic",
+      "old_choice": "P",
+      "swapped_choice": "Q",
+      "same_actual_order": true,
+      "same_label": false,
+      "old_reward": 0.053418803418803416,
+      "swapped_reward": 0.053418803418803416,
+      "draft_reward": 0.053418803418803416
+    },
+    {
+      "unit": "task16_proposal_r0",
+      "task": 16,
+      "group": "additional_development",
+      "old_choice": "P",
+      "swapped_choice": "P",
+      "same_actual_order": false,
+      "same_label": true,
+      "old_reward": 0.07692307692307693,
+      "swapped_reward": 0.021367521367521364,
+      "draft_reward": 0.07692307692307693
+    },
+    {
+      "unit": "task16_proposal_r1",
+      "task": 16,
+      "group": "additional_development",
+      "old_choice": "P",
+      "swapped_choice": "P",
+      "same_actual_order": false,
+      "same_label": true,
+      "old_reward": 0.030525030525030524,
+      "swapped_reward": 0.10714285714285715,
+      "draft_reward": 0.10714285714285715
+    },
+    {
+      "unit": "task17_proposal_r0",
+      "task": 17,
+      "group": "additional_development",
+      "old_choice": "P",
+      "swapped_choice": "P",
+      "same_actual_order": false,
+      "same_label": true,
+      "old_reward": 0.0,
+      "swapped_reward": 0.04029304029304029,
+      "draft_reward": 0.04029304029304029
+    },
+    {
+      "unit": "task17_proposal_r1",
+      "task": 17,
+      "group": "additional_development",
+      "old_choice": "P",
+      "swapped_choice": "P",
+      "same_actual_order": false,
+      "same_label": true,
+      "old_reward": 0.020146520146520144,
+      "swapped_reward": 0.01098901098901099,
+      "draft_reward": 0.020146520146520144
+    },
+    {
+      "unit": "task24_proposal_r0",
+      "task": 24,
+      "group": "diagnostic",
+      "old_choice": "P",
+      "swapped_choice": "P",
+      "same_actual_order": false,
+      "same_label": true,
+      "old_reward": 0.03333333333333333,
+      "swapped_reward": 0.0,
+      "draft_reward": 0.03333333333333333
+    },
+    {
+      "unit": "task24_proposal_r1",
+      "task": 24,
+      "group": "diagnostic",
+      "old_choice": "P",
+      "swapped_choice": "P",
+      "same_actual_order": false,
+      "same_label": true,
+      "old_reward": 0.0,
+      "swapped_reward": 0.0,
+      "draft_reward": 0.0
+    },
+    {
+      "unit": "task25_proposal_r0",
+      "task": 25,
+      "group": "additional_development",
+      "old_choice": "P",
+      "swapped_choice": "P",
+      "same_actual_order": false,
+      "same_label": true,
+      "old_reward": 0.05170068027210884,
+      "swapped_reward": 0.044047619047619044,
+      "draft_reward": 0.044047619047619044
+    },
+    {
+      "unit": "task25_proposal_r1",
+      "task": 25,
+      "group": "additional_development",
+      "old_choice": "P",
+      "swapped_choice": "Q",
+      "same_actual_order": true,
+      "same_label": false,
+      "old_reward": 0.01530612244897959,
+      "swapped_reward": 0.01530612244897959,
+      "draft_reward": 0.01530612244897959
+    },
+    {
+      "unit": "task26_proposal_r0",
+      "task": 26,
+      "group": "diagnostic",
+      "old_choice": "P",
+      "swapped_choice": "P",
+      "same_actual_order": false,
+      "same_label": true,
+      "old_reward": 0.060606060606060615,
+      "swapped_reward": 0.0462962962962963,
+      "draft_reward": 0.0462962962962963
+    },
+    {
+      "unit": "task26_proposal_r1",
+      "task": 26,
+      "group": "diagnostic",
+      "old_choice": "Q",
+      "swapped_choice": "P",
+      "same_actual_order": true,
+      "same_label": false,
+      "old_reward": 0.061868686868686865,
+      "swapped_reward": 0.061868686868686865,
+      "draft_reward": 0.025252525252525256
+    }
+  ],
+  "responses": 16,
+  "interpretation": "paired P/Q+position sensitivity diagnostic, not vote ensemble, independent videos, training or prompt improvement; both outcome sets reported",
+  "_sanitized_from": {
+    "name": "summary.json",
+    "run": "boundary_label_swap_20261123",
+    "sha256_of_source": "bafb082e0ca6d9e58d2f413ed813c1d8fe3166d93276e0ca80ce3d673955f009",
+    "removed_fields": [
+      "estimated_offpeak_usd",
+      "invoice_verified",
+      "usage"
+    ],
+    "note": "绝对路径与费用/计费字段已剔除；判定与规模数字原样保留，未做任何修改"
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "pairs_compared": 1000,
+  "same_actual_order": 1000,
+  "same_label": 812,
+  "consistency_rate_actual": 1.0,
+  "consistency_rate_label": 0.812,
+  "detail": [
+    {
+      "pair_id": "pair_61578da5ce049a03",
+      "original": "b",
+      "swapped": "a",
+      "swapped_actual": "b",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_cfb610fb236bb4f2",
+      "original": "b",
+      "swapped": "a",
+      "swapped_actual": "b",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_cce0c698b1ea7fbe",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_d8ed9774f533d4ec",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_45fdebe0016903d3",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_aa4294003742ab1e",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_85d018064ca4ff22",
+      "original": "b",
+      "swapped": "a",
+      "swapped_actual": "b",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_3ec8121cf5a6ec3e",
+      "original": "b",
+      "swapped": "a",
+      "swapped_actual": "b",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_fd073900bb3da812",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_5b2fe51210ea5042",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_7076a380447698aa",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_450492b9724ac610",
+      "original": "b",
+      "swapped": "a",
+      "swapped_actual": "b",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_356f4bbc766616f9",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_b80717de525e8696",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_52075266d289e8fe",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_1e0a51c0567fb483",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_0b9d70d3a9adce32",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_6e795742a8f74a6c",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_48a083e5de0d861a",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_4a8bdfa200456901",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_2d205adad5e23d5a",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_4c15128b267e6d72",
+      "original": "b",
+      "swapped": "a",
+      "swapped_actual": "b",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_42093f54538939ba",
+      "original": "b",
+      "swapped": "a",
+      "swapped_actual": "b",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_30f0bccc9f4710f8",
+      "original": "tie",
+      "swapped": "tie",
+      "swapped_actual": "tie",
+      "same_actual_order": true,
+      "same_label": true
+    },
+    {
+      "pair_id": "pair_9104b6b56f466a61",
+      "original": "tie",
+      "swapped": "tie",
+      "swapped_actual": "tie",
+      "same_actual_order": true,
+      "same_label": true
+    },
+    {
+      "pair_id": "pair_b80367e67df0c384",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_75ea23d1baaef0ce",
+      "original": "b",
+      "swapped": "a",
+      "swapped_actual": "b",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_79ea7390b3778694",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_da191383193b47e8",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_9d1a725262b05c7c",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_6ff500a83e0b2310",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_a12acfc5d67f4b6d",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_31b4480309540d9a",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_1cef0cdb290f1ab7",
+      "original": "tie",
+      "swapped": "tie",
+      "swapped_actual": "tie",
+      "same_actual_order": true,
+      "same_label": true
+    },
+    {
+      "pair_id": "pair_476646c3b7246c98",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_ea02dbff7cc5eaa4",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_27d61a149203f6b1",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_0d7017828fdec577",
+      "original": "b",
+      "swapped": "a",
+      "swapped_actual": "b",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_90d1d09852774911",
+      "original": "b",
+      "swapped": "a",
+      "swapped_actual": "b",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_5d215d79aa1b303d",
+      "original": "b",
+      "swapped": "a",
+      "swapped_actual": "b",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_3ec8da9717392de7",
+      "original": "b",
+      "swapped": "a",
+      "swapped_actual": "b",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_6a494c2059fb824d",
+      "original": "tie",
+      "swapped": "tie",
+      "swapped_actual": "tie",
+      "same_actual_order": true,
+      "same_label": true
+    },
+    {
+      "pair_id": "pair_ec3e22508419a95f",
+      "original": "b",
+      "swapped": "a",
+      "swapped_actual": "b",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_5638dbd0c676aee0",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_b323c312ba176e4b",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_e2fac87f588f4f24",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_7c67410d38615ba4",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_d5d5cb652b354bca",
+      "original": "a",
+      "swapped": "b",
+      "swapped_actual": "a",
+      "same_actual_order": true,
+      "same_label": false
+    },
+    {
+      "pair_id": "pair_3912022e095d4afe",
+      "original": "tie",
+      "swapped": "tie",
+      "swapped_actual": "tie",
+      "same_actual_order": true,
+      "same_label": true
+    },
+    {
+      "pair_id": "pair_ac4e54415eb2389e",
+      "original": "b",
+      "swapped": "a",
+      "swapped_actual": "b",
+      "same_actual_order": true,
+      "same_label": false
+    }
+  ],
+  "mode": "pipeline",
+  "note": "一致率即评审器位置偏置水位，低于阈值则单次判定不可作为证据。主指标看 consistency_rate_actual（同一实际排序）；consistency_rate_label 只说明指着同一个 A/B 字母。",
+  "interpretation": "wiring check only: the deterministic rule channel is position-invariant by construction, so same_actual_order=1000/1000 is an identity, not a finding. Model-level position bias is the 3/16 number reproduced via --source.",
+  "sources": [
+    {
+      "path": "judgements.jsonl",
+      "name": "judgements.jsonl",
+      "sha256": "2d32a2305287a24ea7d9cd9220eb87c9fcda369c9e7611c6bd4aeb91265754c4"
+    },
+    {
+      "path": "judgements_swapped.jsonl",
+      "name": "judgements_swapped.jsonl",
+      "sha256": "6e2eef167d6a5a4d74bd981765c788f5aefb094c6ef57da485e8fdec38cb930b"
+    }
+  ],
+  "detail_truncated_to": 50
+}

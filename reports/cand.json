@@ -1,0 +1,14 @@
+{
+  "arm": "packed16",
+  "score": 0.01701122369,
+  "n": 24,
+  "n_rows": 24,
+  "metric": "ordering (complete-video reward 代理项，见源文件字段名)",
+  "mean_h0": 1.875,
+  "_sanitized_from": {
+    "name": "evaluation_ONLY.json",
+    "run": "frozen24_ordering_20261203",
+    "sha256_of_source": "26b28abfb8c9749c1da15565c1f75cf4da138b345c00ae62f54ec89fbdeb2915"
+  },
+  "note": "score = 该臂 24 题等权均分（valid 全 24 条），非 8 题开发集口径"
+}

@@ -3,9 +3,13 @@
 *.pem
 __pycache__/
 *.py[cod]
+.tmp-tests/
+tests/_scratch/
 .venv/
 venv/
-data/
+# data/ 目录本身不再整体忽略：仓库要交付脱敏后的评测集（见 README 的 Reproduce）。
+# 原始/未脱敏数据一律放 data/raw/，由下面这条挡住，防止误把源实验目录拷进来。
+data/raw/
 outputs/
 checkpoints/
 wandb/
