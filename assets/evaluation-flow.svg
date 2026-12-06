@@ -38,6 +38,6 @@
   <text x="600" y="424" text-anchor="middle" fill="#d8e6f5" font-size="18">input-order swaps · repeated runs · same evidence and budget across both reviews</text>
   <text x="600" y="456" text-anchor="middle" fill="#b7d3ef" font-size="16">reruns continue from frozen predictions; no prediction is modified during review</text>
   <rect x="72" y="528" width="1056" height="60" rx="14" fill="#102d49" stroke="#b0803e" stroke-width="2"/>
-  <text x="600" y="565" text-anchor="middle" fill="#f2c98a" font-size="18">Experiment design only · no evaluation results shown in this repository</text>
+  <text x="600" y="565" text-anchor="middle" fill="#f2c98a" font-size="18">Four-stage scaffold shipped · committed reports reproduce the audit numbers (see README)</text>
   <text x="72" y="640" fill="#86afcf" font-family="Segoe UI,Arial,sans-serif" font-size="14">Schematic overview · ongoing research · not a proof of reliable self-improvement</text>
 </svg>

@@ -27,5 +27,5 @@
   <rect x="700" y="540" width="240" height="60" rx="10" fill="#1C4A3E" stroke="#6FBFA6" stroke-width="2"/>
   <text x="820" y="578" text-anchor="middle" font-size="20" fill="#FFFFFF">Keep baseline</text>
 
-  <text x="640" y="670" text-anchor="middle" font-size="16" fill="#5E8F7F">Experiment design only · no evaluation results shown</text>
+  <text x="640" y="670" text-anchor="middle" font-size="16" fill="#5E8F7F">Design overview · committed reports reproduce the audit numbers</text>
 </svg>

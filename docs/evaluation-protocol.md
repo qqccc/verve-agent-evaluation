@@ -19,7 +19,7 @@ Predictions are frozen before evaluation: the baseline and candidate orderings a
 
 ## Scope and claims
 
-This is an experimental design document. It does not demonstrate that reliable self-improvement, generalization, or performance improvement has been achieved. No evaluation results are reported here.
+This is an experimental design document. It does not demonstrate that reliable self-improvement, generalization, or performance improvement has been achieved. No evaluation results are reported in this document; the committed, byte-for-byte reproducible results live in `../reports/` and are summarized in the top-level README.
 
 ## Figures
 
