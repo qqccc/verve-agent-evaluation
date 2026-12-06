@@ -101,16 +101,27 @@ jobs:
           print("OK pipeline reports non-empty:", len(rows), "pairs")
           PY
 
-      - name: Sanitization guard (no absolute paths / key shapes in shipped data)
+      - name: Sanitization guard (repo-wide: no absolute paths / key shapes / mapping tables)
         run: |
           python - <<'PY'
           import pathlib, re
+          # 全仓扫描（排除 .git 与 .svg）；本工作流文件自身除外——下面的正则定义写在它里面，
+          # 属于模式声明而非泄露。
+          SCAN = (".py", ".md", ".yml", ".json", ".jsonl")
+          self = pathlib.Path(".github") / "workflows" / "ci.yml"
           pat = re.compile(r"[A-Za-z]:\\+Users|/Users/|/home/|sk-[A-Za-z0-9]{8,}|api[_-]?key\s*[:=]", re.I)
-          bad = []
-          for p in list(pathlib.Path("data").rglob("*")) + list(pathlib.Path("reports").rglob("*")):
-              if p.is_file() and p.suffix in (".json", ".jsonl", ".txt"):
-                  if pat.search(p.read_text(encoding="utf-8", errors="replace")):
-                      bad.append(str(p))
+          files = [p for p in pathlib.Path(".").rglob("*")
+                   if p.is_file() and ".git" not in p.parts and p.suffix in SCAN and p != self]
+          bad = [str(p) for p in files if pat.search(p.read_text(encoding="utf-8", errors="replace"))]
           assert not bad, bad
-          print("OK no absolute paths / credentials in data/ and reports/")
+          blob = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in files)
+          # 规模化「真实专名 -> 代号」映射表禁止入库：
+          # 1) 映射表标识符不得出现（标识符拆写，避免本检查自我命中）
+          assert "PEOPLE" + "_MAP" not in blob, "name-mapping table identifier found in repo text"
+          # 2) 抽样 canary：映射表里三个最独特的真实专名不得出现在任何仓库文本。
+          #    以字符类通配写法存储（拆字），使守卫自身不含连续字面词。
+          canary = re.compile(r"Dora.emon|Zar.na|Calh.oun", re.I)
+          hit = canary.search(blob)
+          assert not hit, f"mapping-table target found: {hit.group(0)!r}"
+          print("OK repo-wide sanitization guard passed")
           PY

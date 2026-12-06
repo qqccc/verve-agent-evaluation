@@ -21,7 +21,7 @@
                                   --swapped reports/judgements_swapped.jsonl --out reports/stability.json
     python evaluator.py compare   --base reports/base.json --cand reports/cand.json --out reports/compare.json
 
-真实数据复现（不需要自己造输入，见 make_reports.py）：
+真实数据复现（不需要自己造输入，脱敏副本已入库 data/audits/，规则见 docs/sanitization.md）：
     python evaluator.py stability --source <...>/boundary_label_swap_20261123/summary.json \
                                   --out reports/stability_boundary_label_swap.json
     python evaluator.py compare   --source-report <...>/multimodal_draft_candidate_20261123/session_report.json \
@@ -501,11 +501,11 @@ def _source_ref(path: str) -> dict:
     """出处：相对代号路径 + 文件 sha256，不写本机绝对路径。"""
     p = Path(path)
     try:
-        digest = __import__("hashlib").sha256(p.read_bytes()).hexdigest()
+        digest = hashlib.sha256(p.read_bytes()).hexdigest()
     except OSError:
         digest = None
     parts = p.parts
-    rel = "\\".join(parts[-3:]) if len(parts) >= 3 else p.name
+    rel = Path(*parts[-3:]).as_posix() if len(parts) >= 3 else p.name
     return {"path": rel, "name": p.name, "sha256": digest}
 
 
@@ -570,6 +570,7 @@ def cmd_compare(args) -> None:
 def _compare_payload(bk: str, bv: float, ck: str, cv: float, grp: dict,
                      paths: list[str], source_report: str | None) -> dict:
     delta = cv - bv
+    n = grp.get("n")
     report = {
         "baseline": bv,
         "candidate": cv,
@@ -577,14 +578,28 @@ def _compare_payload(bk: str, bv: float, ck: str, cv: float, grp: dict,
         "candidate_field": ck,
         "delta": round(delta, 6),
         "verdict": "净收益" if delta > 0 else "无净收益（负结果，如实记录）",
-        "n": grp.get("n"),
-        "wins_ties_losses": [grp.get("wins"), grp.get("ties"), grp.get("losses")],
-        "note": (
+        "n": n,
+    }
+    # 无数据时整个键省略，不再输出 [null, null, null] 这种假三元组
+    wtl = [grp.get("wins"), grp.get("ties"), grp.get("losses")]
+    if any(v is not None for v in wtl):
+        report["wins_ties_losses"] = wtl
+    # note 按 n 动态生成：24 题口径 / 8 题开发集口径 / 其他 n 给中性文案，
+    # 不再对 n=24 的报告硬编码「别和 24 题口径混用」。
+    if n == 24:
+        note = "n 为「题数」而非样本条数：本行即 24 题等权均分口径（见 README 的口径说明）。"
+    elif n == 8:
+        note = (
             "n 为「题数」而非样本条数：这些均值是开发题等权均分，"
             "别和 24 题口径混用（见 README 的口径说明）。"
-        ),
-        "sources": [_source_ref(p) for p in paths],
-    }
+        )
+    else:
+        note = (
+            "n 为「题数」而非样本条数：引用前先对照 README 的口径说明，"
+            "确认该均值属于哪个题集。"
+        )
+    report["note"] = note
+    report["sources"] = [_source_ref(p) for p in paths]
     # 源文件自带的 gain 字段可能用的是**另一对**均值（实测：multimodal_draft_candidate 的
     # gain = reviewed_raw − draft，而不是 proposal − draft）。差值口径不同就明写，
     # 别让人以为我们的 delta 和它对不上是算错了。

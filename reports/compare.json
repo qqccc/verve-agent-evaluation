@@ -6,12 +6,7 @@
   "delta": -0.007638,
   "verdict": "无净收益（负结果，如实记录）",
   "n": 24,
-  "wins_ties_losses": [
-    null,
-    null,
-    null
-  ],
-  "note": "n 为「题数」而非样本条数：这些均值是开发题等权均分，别和 24 题口径混用（见 README 的口径说明）。",
+  "note": "n 为「题数」而非样本条数：本行即 24 题等权均分口径（见 README 的口径说明）。",
   "sources": [
     {
       "path": "base.json",

@@ -14,7 +14,7 @@
   "note": "n 为「题数」而非样本条数：这些均值是开发题等权均分，别和 24 题口径混用（见 README 的口径说明）。",
   "sources": [
     {
-      "path": "data\\audits\\multimodal_draft_candidate_session_report.json",
+      "path": "data/audits/multimodal_draft_candidate_session_report.json",
       "name": "multimodal_draft_candidate_session_report.json",
       "sha256": "41b7c5af6fbf0abdf3d0835e5ad3cddda455c57dd6c994ef4c388a4ef3754c0d"
     }

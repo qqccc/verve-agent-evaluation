@@ -63,9 +63,11 @@ Swapping the scorer or the reviewer is a one-function change: add a rubric to `R
 (`format` / `keyword` / `adjacency` ship today), or implement the callable returned by
 `build_llm_judge(model)`.
 
-`make_data.py` and `make_reports.py` regenerate `data/` and `reports/` from the local experiment
-directories. They need those directories and are **not** run by CI; the sanitized outputs they
-produce are committed, so a clone reproduces everything without the sources.
+Sanitization of `data/` and `reports/` follows the rules documented in `docs/sanitization.md`
+(name codes, path pointers, stripped billing fields, prompt withdrawal). The conversion scripts
+that produced the sanitized files are deliberately **not shipped** — a sanitizer embedding its
+own mapping table would leak exactly what it sanitizes — so a clone reproduces everything from
+the committed sanitized inputs alone.
 
 ## Repository layout
 
@@ -73,12 +75,10 @@ produce are committed, so a clone reproduces everything without the sources.
 evaluator.py              # the four subcommands (build / judge / stability / compare); stdlib only — start here
 data/                     # sanitized inputs: tasks.jsonl (26 rows), pairs.jsonl (1000 pairs), audits/*.json, build_stats.json
 reports/                  # committed outputs — every number in this README traces to a file here
-tests/                    # unittest, 21 cases; run with `python -m unittest discover tests -v`
-docs/                     # evaluation-protocol.md, experiment-design.md, cuda-graph-experiment.md
+tests/                    # unittest, 25 cases; run with `python -m unittest discover tests -v`
+docs/                     # evaluation-protocol.md, experiment-design.md, cuda-graph-experiment.md, sanitization.md
 assets/                   # the SVG figures used in this README
 examples/                 # one synthetic schema example (not real data)
-make_data.py              # regenerates data/ from local experiment dirs; not run by CI
-make_reports.py           # regenerates reports/ from local experiment dirs; not run by CI
 requirements.txt          # empty on purpose: no third-party dependencies
 .github/workflows/ci.yml  # the `ci` workflow: unit tests + four-stage smoke + reproducibility asserts
 ```
@@ -92,9 +92,13 @@ named in **Results already produced** below (`reports/stability_boundary_label_s
 Every number here comes from a file in this repository; the paths are recorded in each report's
 `sources` field and in `data/build_stats.json`.
 
-- **Leak audit**: 0 of 26 tasks leak the reference order at the default threshold 0.5
-  (max coverage 0.1818). The 2 `kit-*` rows have no published reference order and are recorded as
-  `answer_empty` rather than scored — see `reports/tasks_audited.jsonl`.
+- **Leak audit**: 0 of 26 tasks leak the reference order at the default threshold 0.5.
+  After the copyright withdrawal (see `docs/sanitization.md`), 23 prompts are placeholders, so
+  the text-level audit is only meaningful for the 3 retained rows — max coverage among them is
+  0.1333 (`task18`); the withdrawn rows score 0.0 by construction except for hash-like digit
+  substrings, max 0.3333, still far below the 0.5 threshold. The 2 `kit-*` rows have no
+  published reference order and are recorded as `answer_empty` rather than scored — see
+  `reports/tasks_audited.jsonl`.
   A related causal control exists in the notebook record: the prose version of one task's overview
   scored 1.0, and after rewriting it into an unordered event list the comparison arm dropped to 0.10
   (0.1002; the second shuffled-list arm reached 0.1852). These are **separate comparison arms**, not
@@ -141,7 +145,8 @@ Every number here comes from a file in this repository; the paths are recorded i
   source file's `gain` field (−0.029736), which pairs draft with `reviewed_raw` instead. Both values
   are real and both are carried in `reports/compare_draft_vs_proposal.json`.
 - `data/` carries clip-level `sha256` and order IDs instead of material paths; names of real people
-  and brands in the source story text are replaced by codes (`PEOPLE_MAP` in `make_data.py`).
+  and brands in the source story text are replaced by codes — the name-mapping table is
+  deliberately not shipped (rules in `docs/sanitization.md`).
   Cost/billing fields (`usage`, `cost_CNY_upper`, `estimated_offpeak_usd`, `invoice_verified`) and
   absolute paths are stripped from `data/audits/` copies.
 

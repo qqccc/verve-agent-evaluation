@@ -200,7 +200,7 @@ class TestStability(unittest.TestCase):
 
         src = REPO / "data" / "audits" / "boundary_label_swap_summary.json"
         if not src.exists():
-            self.skipTest("data/audits/ 未生成（先跑 make_reports.py）")
+            self.skipTest("data/audits/ 未生成（脱敏副本的生成规则见 docs/sanitization.md）")
         with tmpdir() as d:
             rep2 = Path(d) / "s2.json"
             ev.main(["stability", "--source", str(src), "--out", str(rep2)])
@@ -253,6 +253,48 @@ class TestCompare(unittest.TestCase):
             self.assertEqual(rep["n"], 8)
             self.assertEqual(rep["baseline_field"], "means.draft")
             self.assertEqual(rep["delta"], -0.029215)
+            self.assertEqual(rep["wins_ties_losses"], [4, 0, 4])
+            # n=8 是开发集口径，note 必须带「别和 24 题口径混用」
+            self.assertIn("24 题", rep["note"])
+
+    def test_wins_ties_losses_omitted_when_absent(self):
+        """无 wins/ties/losses 数据时整个键省略，不再输出 [null, null, null]。"""
+        with tmpdir() as d:
+            b = Path(d) / "b.json"
+            c = Path(d) / "c.json"
+            b.write_text(json.dumps({"score": 0.2, "n": 24}), encoding="utf-8")
+            c.write_text(json.dumps({"score": 0.1, "n": 24}), encoding="utf-8")
+            out = Path(d) / "o.json"
+            ev.main(["compare", "--base", str(b), "--cand", str(c), "--out", str(out)])
+            rep = json.loads(out.read_text(encoding="utf-8"))
+            self.assertNotIn("wins_ties_losses", rep)
+
+    def test_note_is_dynamic_by_n(self):
+        """note 按 n 动态生成：n=24 不得出现「别和 24 题口径混用」（那是自相矛盾的旧硬编码）。"""
+        def note_for(n: int) -> str:
+            with tmpdir() as d:
+                b = Path(d) / "b.json"
+                c = Path(d) / "c.json"
+                b.write_text(json.dumps({"score": 0.2, "n": n}), encoding="utf-8")
+                c.write_text(json.dumps({"score": 0.1, "n": n}), encoding="utf-8")
+                out = Path(d) / "o.json"
+                ev.main(["compare", "--base", str(b), "--cand", str(c), "--out", str(out)])
+                return json.loads(out.read_text(encoding="utf-8"))["note"]
+        self.assertNotIn("别和 24 题口径混用", note_for(24))
+        self.assertIn("别和 24 题口径混用", note_for(8))
+        n12 = note_for(12)
+        self.assertNotIn("别和 24 题口径混用", n12)
+        self.assertIn("n 为「题数」", n12)
+
+    def test_source_ref_path_is_posix(self):
+        """_source_ref 的 rel 路径必须是 posix 分隔符（旧实现硬编码 \\，Linux/CI 出混合路径）。"""
+        with tmpdir() as d:
+            deep = Path(d) / "data" / "audits" / "x.json"
+            deep.parent.mkdir(parents=True, exist_ok=True)
+            deep.write_text("{}", encoding="utf-8")
+            ref = ev._source_ref(str(deep))
+            self.assertEqual(ref["path"], "data/audits/x.json")
+            self.assertNotIn("\\", ref["path"])
 
     def test_bad_key_lists_available_keys(self):
         with tmpdir() as d:
@@ -272,7 +314,7 @@ class TestRealNumbersReproducible(unittest.TestCase):
     def test_boundary_label_swap_3_of_16(self):
         src = REPO / "data" / "audits" / "boundary_label_swap_summary.json"
         if not src.exists():
-            self.skipTest("data/audits/ 未生成（先跑 make_reports.py）")
+            self.skipTest("data/audits/ 未生成（脱敏副本的生成规则见 docs/sanitization.md）")
         with tmpdir() as d:
             out = Path(d) / "s.json"
             ev.main(["stability", "--source", str(src), "--out", str(out)])
@@ -286,7 +328,7 @@ class TestRealNumbersReproducible(unittest.TestCase):
     def test_draft_vs_proposal_8_dev_tasks(self):
         src = REPO / "data" / "audits" / "multimodal_draft_candidate_session_report.json"
         if not src.exists():
-            self.skipTest("data/audits/ 未生成（先跑 make_reports.py）")
+            self.skipTest("data/audits/ 未生成（脱敏副本的生成规则见 docs/sanitization.md）")
         with tmpdir() as d:
             out = Path(d) / "c.json"
             ev.main(["compare", "--source-report", str(src), "--group", "all",

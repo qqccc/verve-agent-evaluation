@@ -14,7 +14,7 @@
   "note": "两个口径都报：按「实际排序」算是 3/16，按「标签」算是 13/16。只说其中一个会被问倒——标签一致只说明模型稳定地指着同一个槽位字母，实际排序一致才说明它真的偏好同一个排序。",
   "sources": [
     {
-      "path": "data\\audits\\boundary_label_swap_summary.json",
+      "path": "data/audits/boundary_label_swap_summary.json",
       "name": "boundary_label_swap_summary.json",
       "sha256": "83201481bcad499f5438685618bbeca310c5207191ef4d2a1f630793684f7a0a"
     }
