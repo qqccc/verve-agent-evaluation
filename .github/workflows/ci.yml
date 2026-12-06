@@ -101,7 +101,7 @@ jobs:
           print("OK pipeline reports non-empty:", len(rows), "pairs")
           PY
 
-      - name: Sanitization guard (repo-wide: no absolute paths / key shapes / mapping tables)
+      - name: "Sanitization guard (repo-wide: no absolute paths / key shapes / mapping tables)"
         run: |
           python - <<'PY'
           import pathlib, re
