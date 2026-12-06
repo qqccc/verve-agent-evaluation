@@ -1,84 +1,25 @@
 # VERVE Agent Evaluation
 
-Research-in-progress experiments on evaluating whether an agent can reliably identify ranking modifications that improve end-to-end video ordering outcomes.
+A reproducible four-stage evaluation framework (build → judge → stability → compare) for an agent that re-orders video segments. Clone-and-run, standard library only, no API keys — and every committed number is reproducible byte-for-byte.
 
-## Scope
+![CI](https://github.com/qqccc/verve-agent-evaluation/actions/workflows/ci.yml/badge.svg)
+![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
+![Dependencies](https://img.shields.io/badge/dependencies-stdlib%20only-green)
+![API keys](https://img.shields.io/badge/API%20keys-none-lightgrey)
+![Data](https://img.shields.io/badge/data-sanitized-yellow)
 
-VERVE studies video ordering tasks in which an agent receives shuffled segments and produces a complete ordering. The project focuses on the gap between locally plausible edits and their actual end-to-end utility under the task scorer.
+## TL;DR
 
-![Three evidence questions](assets/relation-types.svg)
+- The evaluation is split into four fixed stages that pass **artifacts**, never mutable state: **build → judge → stability → compare**. Any single stage can be re-run on its own.
+- After cloning, `pip install -r requirements.txt` is a deliberate no-op (standard library only) and the four commands in **Quick start** run directly.
+- Everything under `reports/` is committed and byte-for-byte reproducible from the sanitized inputs in `data/`; each number below traces to a file there.
+- Headline findings: swapping A/B positions leaves only **3 of 16** units with the same actual ordering (position bias), and two candidate-review comparisons that **lose** are kept in the repo on purpose as negative results.
 
-The workflow separates three evidence questions — what a claim's content shows, when a segment occurs, and whether two segments are adjacent — and keeps each one answerable on its own. This separation is what later makes the two review types comparable.
+![Four-stage evaluation flow](assets/evaluation-flow.svg)
 
-## Current Evaluation Evidence
+*What the figure draws: baseline and candidate edit are frozen first, two separate reviews (edge-level plausibility vs. end-to-end utility) run on the frozen predictions, and only then is an outcome recorded — so the two review types stay comparable.*
 
-The figure below compares four decision policies on the same 28 historically development-exposed tasks with frozen proposals. It is an internal robustness check, not an independent future-generalization result.
-
-![Policy validation on 28 tasks](assets/policy-validation-28-tasks.svg)
-
-The indiscriminate “accept all” policy has the highest mean in this cohort, but it is not a selective self-correction policy. The cross-task acceptor changes outcome under a grouping and threshold sensitivity check; therefore, deployment and same-batch threshold tuning are currently paused.
-
-## Strategy Audit: What Failed and Why
-
-![Strategy audit map](assets/strategy-audit-map.svg)
-
-These branches use different cohorts and baselines, so they are deliberately not presented as one continuous optimization curve. The purpose is to document both observed gains and negative findings: information enrichment improved the historical development comparison, while candidate-review policies either accepted harmful changes or became overly conservative. No figure claims independent generalization, proven reliable self-improvement, or production readiness.
-
-## Current Work
-
-- Constructing strong initial orderings from visual evidence, segment-level ASR, and task descriptions.
-- Freezing candidate modifications and auditing the workflow from proposal to evaluation.
-- Comparing local adjacency review with end-to-end modification-utility review.
-- Testing reproducibility through input-order swaps and repeated runs.
-
-![Evaluation workflow overview](assets/evaluation-flow.svg)
-
-The evaluation runs as a frozen four-stage flow: a baseline ordering and a candidate edit are fixed first, both are then judged by two separate reviews (edge-level plausibility vs. end-to-end utility), and only afterwards is an outcome recorded. Because predictions never change during review, the two review types can be compared fairly.
-
-## Controlled Observation
-
-![Observed effect of adding ASR](assets/asr-ablation-result.svg)
-
-Adding segment-level ASR to the frozen visual-only workflow was evaluated on 24 development tasks with equal-weight mean reward. The observed mean rose from 0.048572 to 0.097206 (+0.048634), with 20 tasks improving and 4 decreasing. The figure reports a development-set observation only and does not establish independent generalization or reliable self-improvement.
-
-## Local Serving and Cost Boundary
-
-A lightweight Qwen3-0.6B model was deployed locally for controlled inference-serving experiments. This removes per-request cloud API charges for the evaluated local workflow and provides a test bed for GPU-efficiency work.
-
-![CUDA Graph local-serving decision](assets/cuda-graph-decision.svg)
-
-A CUDA Graph versus eager comparison showed higher decode throughput under fixed workloads, but TTFT stability did not meet all pre-defined acceptance criteria. The default therefore remains eager. This is an engineering evaluation rather than a claim of production readiness or measured end-to-end cost savings.
-
-## Status and Boundaries
-
-- This is an ongoing research project.
-- It does not claim that reliable self-improvement or RSI has been proven.
-- RFT and multimodal fine-tuning have not started.
-- No claim is made about production deployment, SLA, or generalization to unseen sources.
-
-## Repository Plan
-
-This public repository will contain project documentation, reproducible evaluation scaffolding, and sanitized examples only.
-
-It will not contain private videos, task materials, credentials, local paths, model weights, or unpublished experimental artifacts.
-
-## Runnable Evaluation Scaffold (four stages)
-
-The evaluation is implemented as four fixed stages that pass **artifacts** to each other, never
-mutable state, so any single stage can be re-run on its own. Everything below runs on the Python
-standard library only — no third-party dependencies, no API keys.
-
-```
-evaluator.py          # build / judge / stability / compare
-data/tasks.jsonl      # 26 task rows (sanitized)
-data/pairs.jsonl      # 1000 preference pairs (sanitized)
-data/audits/*.json    # sanitized copies of two real audit artifacts (see Calibers below)
-data/build_stats.json # how much was converted, what was dropped, and why
-reports/*.json(l)     # committed outputs — these are the evidence
-tests/                # unittest, 21 cases
-```
-
-### Design points
+## Design points
 
 1. **Frozen four stages**: build/audit → pairwise judging → swap-consistency check → outcome
    comparison. Stages exchange files only, so a single stage is re-runnable and inspectable.
@@ -93,7 +34,7 @@ tests/                # unittest, 21 cases
 5. **Negative results stay in the repo**: comparisons that lose are written to `reports/` as
    evidence that the method does not help on this data, not deleted.
 
-### Quick start
+## Quick start
 
 ```bash
 pip install -r requirements.txt   # no-op on purpose: standard library only
@@ -126,7 +67,27 @@ Swapping the scorer or the reviewer is a one-function change: add a rubric to `R
 directories. They need those directories and are **not** run by CI; the sanitized outputs they
 produce are committed, so a clone reproduces everything without the sources.
 
-### Results already produced
+## Repository layout
+
+```
+evaluator.py              # the four subcommands (build / judge / stability / compare); stdlib only — start here
+data/                     # sanitized inputs: tasks.jsonl (26 rows), pairs.jsonl (1000 pairs), audits/*.json, build_stats.json
+reports/                  # committed outputs — every number in this README traces to a file here
+tests/                    # unittest, 21 cases; run with `python -m unittest discover tests -v`
+docs/                     # evaluation-protocol.md, experiment-design.md, cuda-graph-experiment.md
+assets/                   # the SVG figures used in this README
+examples/                 # one synthetic schema example (not real data)
+make_data.py              # regenerates data/ from local experiment dirs; not run by CI
+make_reports.py           # regenerates reports/ from local experiment dirs; not run by CI
+requirements.txt          # empty on purpose: no third-party dependencies
+.github/workflows/ci.yml  # the `ci` workflow: unit tests + four-stage smoke + reproducibility asserts
+```
+
+For a 30-second read of the evidence: open `evaluator.py` for the four stages, then the two reports
+named in **Results already produced** below (`reports/stability_boundary_label_swap.json`,
+`reports/compare_draft_vs_proposal.json`).
+
+## Results already produced
 
 Every number here comes from a file in this repository; the paths are recorded in each report's
 `sources` field and in `data/build_stats.json`.
@@ -169,7 +130,7 @@ Every number here comes from a file in this repository; the paths are recorded i
   property of the data, not a defect of the reviewer — the gold comparison therefore counts only
   the 200 `full_order_preferences` pairs (139 of the 177 it decides).
 
-### Caliber notes (read before quoting any number)
+## Caliber notes (read before quoting any number)
 
 - 3/16 is **same actual order**; 13/16 is **same label**. Do not collapse them into "same verdict".
 - 0.050033 vs 0.079248 is an **equal-weight mean over 8 development tasks**, not 24.
@@ -184,3 +145,66 @@ Every number here comes from a file in this repository; the paths are recorded i
   Cost/billing fields (`usage`, `cost_CNY_upper`, `estimated_offpeak_usd`, `invoice_verified`) and
   absolute paths are stripped from `data/audits/` copies.
 
+## Background: study context & prior notes
+
+The sections below are the repository's earlier documentation, recording the study background and the prior conclusions already drawn.
+
+### Scope
+
+VERVE studies video ordering tasks in which an agent receives shuffled segments and produces a complete ordering. The project focuses on the gap between locally plausible edits and their actual end-to-end utility under the task scorer.
+
+![Three evidence questions](assets/relation-types.svg)
+
+The workflow separates three evidence questions — what a claim's content shows, when a segment occurs, and whether two segments are adjacent — and keeps each one answerable on its own. This separation is what later makes the two review types comparable.
+
+### Current Evaluation Evidence
+
+The figure below compares four decision policies on the same 28 historically development-exposed tasks with frozen proposals. It is an internal robustness check, not an independent future-generalization result.
+
+![Policy validation on 28 tasks](assets/policy-validation-28-tasks.svg)
+
+The indiscriminate “accept all” policy has the highest mean in this cohort, but it is not a selective self-correction policy. The cross-task acceptor changes outcome under a grouping and threshold sensitivity check; therefore, deployment and same-batch threshold tuning are currently paused.
+
+### Strategy Audit: What Failed and Why
+
+![Strategy audit map](assets/strategy-audit-map.svg)
+
+These branches use different cohorts and baselines, so they are deliberately not presented as one continuous optimization curve. The purpose is to document both observed gains and negative findings: information enrichment improved the historical development comparison, while candidate-review policies either accepted harmful changes or became overly conservative. No figure claims independent generalization, proven reliable self-improvement, or production readiness.
+
+### Current Work
+
+- Constructing strong initial orderings from visual evidence, segment-level ASR, and task descriptions.
+- Freezing candidate modifications and auditing the workflow from proposal to evaluation.
+- Comparing local adjacency review with end-to-end modification-utility review.
+- Testing reproducibility through input-order swaps and repeated runs.
+
+![Evaluation workflow overview](assets/evaluation-flow.svg)
+
+The evaluation runs as a frozen four-stage flow: a baseline ordering and a candidate edit are fixed first, both are then judged by two separate reviews (edge-level plausibility vs. end-to-end utility), and only afterwards is an outcome recorded. Because predictions never change during review, the two review types can be compared fairly.
+
+### Controlled Observation
+
+![Observed effect of adding ASR](assets/asr-ablation-result.svg)
+
+Adding segment-level ASR to the frozen visual-only workflow was evaluated on 24 development tasks with equal-weight mean reward. The observed mean rose from 0.048572 to 0.097206 (+0.048634), with 20 tasks improving and 4 decreasing. The figure reports a development-set observation only and does not establish independent generalization or reliable self-improvement.
+
+### Local Serving and Cost Boundary
+
+A lightweight Qwen3-0.6B model was deployed locally for controlled inference-serving experiments. This removes per-request cloud API charges for the evaluated local workflow and provides a test bed for GPU-efficiency work.
+
+![CUDA Graph local-serving decision](assets/cuda-graph-decision.svg)
+
+A CUDA Graph versus eager comparison showed higher decode throughput under fixed workloads, but TTFT stability did not meet all pre-defined acceptance criteria. The default therefore remains eager. This is an engineering evaluation rather than a claim of production readiness or measured end-to-end cost savings.
+
+### Status and Boundaries
+
+- This is an ongoing research project.
+- It does not claim that reliable self-improvement or RSI has been proven.
+- RFT and multimodal fine-tuning have not started.
+- No claim is made about production deployment, SLA, or generalization to unseen sources.
+
+### Repository Plan
+
+This public repository will contain project documentation, reproducible evaluation scaffolding, and sanitized examples only.
+
+It will not contain private videos, task materials, credentials, local paths, model weights, or unpublished experimental artifacts.
